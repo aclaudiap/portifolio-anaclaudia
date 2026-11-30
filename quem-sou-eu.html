@@ -38,45 +38,47 @@
 .step summary{font-size:1.08rem;padding:16px}
 .threads{grid-template-columns:1fr}
 }
-.map{position:relative;height:560px;margin:40px 0 0}
-.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.map .orbit{fill:none;stroke:var(--cream);stroke-opacity:.14;stroke-dasharray:2 7}
-.map .link{fill:none;stroke:var(--cream);stroke-opacity:.28;stroke-width:1.5;transition:stroke .25s,stroke-opacity .25s}
-.map .link.on{stroke:var(--orange);stroke-opacity:1;stroke-width:2.5;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .7s ease-out forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.hub{position:absolute;left:50%;top:50%;width:250px;height:250px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:var(--wine);z-index:1}
-.hub::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed var(--green);opacity:.45}
-.hub h3{font-size:1.35rem;margin:0 0 12px;color:var(--cream)}
-.hub ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.hub li{margin:0;font:500 .7rem 'IBM Plex Mono',monospace;color:var(--wine);background:var(--green);border-radius:20px;padding:4px 10px}
-.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;color:var(--cream);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;font:inherit;z-index:2;transition:opacity .25s}
-.node .pt{width:16px;height:16px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(230,90,50,.22);transition:transform .25s,box-shadow .25s}
-.node .lb{font:700 1.15rem/1.1 'Space Grotesk',sans-serif;letter-spacing:-.03em;white-space:nowrap}
-.node .lb{text-align:center}.node .lb i{display:block;font-style:normal;color:var(--orange);font-size:.85em;margin-top:4px}.node.on .lb i{color:var(--green)}
-.node[data-p="1"],.node[data-p="2"]{flex-direction:column-reverse}.node[data-p="1"]{left:15%;top:13%}.node[data-p="2"]{left:85%;top:13%}.node[data-p="3"]{left:85%;top:87%}.node[data-p="4"]{left:15%;top:87%}
-.map.has-on .node:not(.on){opacity:.45}
-.node.on .pt{transform:scale(1.3);box-shadow:0 0 0 9px rgba(230,90,50,.25)}
-.node:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.caption{min-height:3.4em;max-width:720px;margin:26px auto 0;text-align:center;font-size:1.15rem}
-.caption b{display:block;font:500 .77rem 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--green);margin-bottom:6px}
-@media(prefers-reduced-motion:reduce){.map .link.on{animation:none;stroke-dashoffset:0}.node,.node .pt,.map .link{transition:none}}
-@media(max-width:760px){
-.map{height:440px}
-.hub{width:170px;height:170px;padding:16px}
-.hub::before{inset:-8px}
-.hub h3{font-size:1rem;margin-bottom:8px}
-.hub li{font-size:.6rem;padding:3px 7px}
-.node .lb{font-size:.85rem;white-space:nowrap}
-.node[data-p="1"],.node[data-p="4"]{left:22%}.node[data-p="2"],.node[data-p="3"]{left:78%}
-.caption{font-size:1rem}
-}
 .step figure{margin:16px 0 4px;max-width:460px}
 .step figure img{display:block;width:100%;height:auto;border:2px solid var(--wine)}
 figcaption{font:500 .72rem 'IBM Plex Mono',monospace;margin-top:8px;opacity:.8}
 .runs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin:34px 0 26px}
 .runs figure{margin:0}
 .runs img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--wine)}
-</style></head><body><header><nav class="wrap" aria-label="Navegação principal"><a class="brand" href="index.html">ana<span>claudia✳</span></a><div class="links"><a href="index.html">Início</a><a href="sobre.html">Sobre</a><a href="quem-sou-eu.html" aria-current="page">Quem sou eu</a><a href="experiencias.html">Experiências</a><a href="projetos.html">Projetos</a><a href="contato.html">Contato</a></div></nav></header><main>
+
+/* Fios: mostrador circular. Anel externo = experiências (2011 a hoje, fechando o círculo); anel interno = habilidades; fios = de onde cada habilidade veio. */
+.dial-wrap{margin:34px auto 0;max-width:860px}
+.dial{display:block;width:100%;height:auto;overflow:visible}
+.dial .ring{fill:none;stroke:var(--cream);stroke-opacity:.18;stroke-dasharray:2 8}
+.dial .fio{fill:none;stroke:var(--cream);stroke-opacity:.22;stroke-width:1.6;transition:stroke .25s,stroke-opacity .25s,stroke-width .25s}
+.dial .fio.on{stroke:var(--orange);stroke-opacity:1;stroke-width:3}
+.dial .fio.dim{stroke-opacity:.07}
+.dial .hit{fill:transparent;cursor:pointer}
+.dial .ex .pt{fill:var(--orange);stroke:var(--wine);stroke-width:3;transition:r .2s}
+.dial .ex.now .pt{fill:var(--cream);stroke:var(--orange);stroke-width:5}
+.dial .ex text{fill:var(--cream);font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.dial .ex .yr{font-size:15px;font-family:'IBM Plex Mono',monospace;fill:var(--green);letter-spacing:0}
+.dial .ex .nm{font-size:19px;font-weight:700}
+.dial .sk rect{fill:var(--wine);stroke:var(--green);stroke-width:2;transition:fill .25s}
+.dial .sk text{fill:var(--cream);font:600 13px 'DM Sans',sans-serif;text-anchor:middle;transition:fill .25s}
+.dial .sk.on rect{fill:var(--green)}.dial .sk.on text{fill:var(--wine)}
+.dial g.ex,.dial g.sk{cursor:pointer;transition:opacity .25s;outline:none}
+.dial g.dim{opacity:.3}
+.dial g:focus-visible .pt,.dial g.sk:focus-visible rect{stroke:var(--orange);stroke-width:5}
+.dial .hub{fill:var(--orange)}
+.dial .hubt{fill:var(--cream);font:700 20px 'Space Grotesk',sans-serif;text-anchor:middle;letter-spacing:-.03em}
+.dial .hubs{fill:var(--cream);font:500 11px 'IBM Plex Mono',monospace;text-anchor:middle}
+.dial-cap{min-height:4.6em;max-width:720px;margin:14px auto 0;text-align:center;font-size:1.12rem}
+.dial-cap b{display:block;font:500 .77rem 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--green);margin-bottom:6px}
+.skchips{display:none;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:26px 0 0}
+.skchips li{margin:0}
+.skchips button{min-height:44px;font:500 .74rem 'IBM Plex Mono',monospace;color:var(--cream);background:none;border:2px solid var(--green);border-radius:30px;padding:8px 14px;cursor:pointer}
+.skchips button.lit,.skchips button[aria-pressed=true]{background:var(--green);color:var(--wine)}
+.dial-list{margin:22px 0 0;background:none;border-color:var(--cream);color:var(--cream)}
+.dial-list summary{font-size:1rem}.dial-list[open] summary{background:var(--orange)}
+.dial-list ul{margin:0;padding-left:20px}
+@media(max-width:640px){.skchips{display:flex}.dial .sk text,.dial .ex .nm{display:none}.dial .ex .yr{font-size:30px;fill:var(--cream);font-family:'Space Grotesk',sans-serif;font-weight:700}.dial .sk rect{rx:50}.dial .hubt{font-size:34px}.dial .hubs{display:none}.dial-cap{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.dial *{transition:none!important}}
+</style></head><body><header><nav class="wrap" aria-label="Navegação principal"><a class="brand" href="index.html">ana<span>claudia✳</span></a><div class="links"><a href="index.html">Início</a><a href="quem-sou-eu.html" aria-current="page">Quem sou eu</a><a href="experiencias.html">Experiências</a><a href="projetos.html">Projetos</a><a href="contato.html">Contato</a></div></nav></header><main>
 
 <section class="pagehero"><div class="wrap">
 <h1>Quem sou eu?</h1>
@@ -97,11 +99,11 @@ figcaption{font:500 .72rem 'IBM Plex Mono',monospace;margin-top:8px;opacity:.8}
 <li class="step"><span class="year">2014</span><span class="dot" aria-hidden="true"></span><details><summary>O trabalho que pagou a faculdade de ADS <small>Sodimac (antiga Dicico)</small></summary><div class="inside">
 <p>Nos setores de elétrica e cerâmicas, ouvia o que cada cliente planejava fazer na reforma e explicava as questões técnicas de um jeito que fizesse sentido para ele.</p><p class="carry">↳ levei daqui: escuta ativa e habilidade de traduzir o técnico para as pessoas.</p></div></details></li>
 <li class="step"><span class="year">2017</span><span class="dot" aria-hidden="true"></span><details><summary>De estagiária a sênior <small>AGE Technology | SOC</small></summary><div class="inside">
-<p>Foram mais de cinco anos de crescimento em Gestão do Conhecimento, passando pela Central de Ajuda, eSocial e universidade corporativa. Compartilhar conhecimento também se tornou parte do meu trabalho, com mais de 25 treinamentos produzidos.</p><p class="carry">↳ levei daqui: compartilhar conhecimento e contribuir para o desenvolvimento de pessoas.</p><figure><img src="img/eusoc-2019.jpg" alt="Ana Claudia apresentando no palco do EuSOC" width="900" height="675" loading="lazy"><figcaption>Apresentação no EuSOC, 2019</figcaption></figure></div></details></li>
-<li class="step"><span class="year">2022</span><span class="dot" aria-hidden="true"></span><details><summary>Aprofundamento de conhecimentos técnicos <small>NDD Tech</small></summary><div class="inside">
+<p>Foram mais de cinco anos crescendo em Gestão do Conhecimento, da Central de Ajuda ao eSocial e à universidade corporativa. Compartilhar conhecimento virou parte do trabalho: conduzi mais de 25 treinamentos.</p><p class="carry">↳ levei daqui: compartilhar conhecimento e contribuir para o desenvolvimento de pessoas.</p><figure><img src="img/eusoc-2019.jpg" alt="Ana Claudia apresentando no palco do EuSOC" width="900" height="675" loading="lazy"><figcaption>Apresentação no EuSOC, 2019</figcaption></figure></div></details></li>
+<li class="step"><span class="year">2022</span><span class="dot" aria-hidden="true"></span><details><summary>Começar por quem usa <small>NDD Tech</small></summary><div class="inside">
 <p>Reorganizei a base de conhecimento do NDD Frete considerando a jornada de quem utiliza o sistema. Foi uma passagem curta, com bastante autonomia e oportunidade de aprofundar meu conhecimento sobre o produto.</p><p class="carry">↳ levei daqui: olhar primeiro para quem vai utilizar.</p></div></details></li>
 <li class="step"><span class="year">2022</span><span class="dot" aria-hidden="true"></span><details><summary>Vivi a chegada da IA aos processos <small>Zup Innovation | Itaú</small></summary><div class="inside">
-<p>Conduzi a migração do atendimento para o ServiceNow, que contribuiu para reduzir o SLA de cerca de 3 para 1,5 dia. Com IA, o ciclo de documentação caiu de cerca de duas semanas para dois dias.</p><p class="carry">↳ levei daqui: testar, medir e ajustar até a solução fazer parte da rotina.</p></div></details></li>
+<p>Entrei para documentar produtos e pude vivenciar duas mudanças: a migração do atendimento para o ServiceNow, que conduzi, e a chegada da IA ao dia a dia dos times, quando criei skills e playbooks para o nosso processo.</p><p class="carry">↳ levei daqui: testar, medir e ajustar até a solução fazer parte da rotina.</p></div></details></li>
 <li class="step now"><span class="year">hoje</span><span class="dot" aria-hidden="true"></span><details open><summary>Próximo capítulo <small>Estudando melhoria contínua e IA</small></summary><div class="inside">
 <p>Estou levando o que construí para Melhoria Contínua e adoção de IA. Estudo métodos de melhoria e testo IA em projetos próprios, buscando soluções que as pessoas incorporem à rotina.</p>
 <a class="btn" href="projetos.html">Ver projetos ↗</a><a class="btn light" href="contato.html">Vamos conversar ↗</a></div></details></li>
@@ -112,15 +114,10 @@ figcaption{font:500 .72rem 'IBM Plex Mono',monospace;margin-top:8px;opacity:.8}
 <p class="eyebrow">02 / Fios que se repetem</p>
 <h2>Nada foi desvio.</h2>
 <p class="lead">Aprendi em contextos bem diferentes, mas o que ficou de cada um hoje se completa.</p>
-<div class="map" id="map">
-<svg aria-hidden="true"><ellipse class="orbit"/><path class="link"/><path class="link"/><path class="link"/><path class="link"/></svg>
-<div class="hub" aria-live="polite"><h3>Tudo que sou hoje</h3><ul id="skills"></ul></div>
-<button class="node" type="button" data-p="1"><span class="pt"></span><span class="lb">Primeiro emprego<i>→ Analista pleno</i></span></button>
-<button class="node" type="button" data-p="2"><span class="pt"></span><span class="lb">Jovem aprendiz<i>→ Pleno e sênior</i></span></button>
-<button class="node" type="button" data-p="3"><span class="pt"></span><span class="lb">Atendente de vendas<i>→ Estagiária</i></span></button>
-<button class="node" type="button" data-p="4"><span class="pt"></span><span class="lb">Technical Writer<i>→ Hoje</i></span></button>
-</div>
-<p class="caption" id="caption" aria-live="polite"></p>
+<ul class="skchips" id="skchips" aria-label="Habilidades"></ul>
+<div class="dial-wrap"><svg class="dial" id="dial" viewBox="0 0 760 700" role="group" aria-label="Mapa circular: experiências no anel de fora, habilidades no anel de dentro, ligadas por fios"></svg></div>
+<p class="dial-cap" id="dialcap" aria-live="polite"></p>
+<details class="dial-list"><summary>Ver as conexões em lista</summary><div class="inside"><ul id="diallist"></ul></div></details>
 </div></section>
 
 <section class="section green"><div class="wrap">
@@ -134,24 +131,55 @@ figcaption{font:500 .72rem 'IBM Plex Mono',monospace;margin-top:8px;opacity:.8}
 
 </main><footer><div class="wrap">© <span data-year>2026</span> Ana Claudia · Santos/SP · Conteúdo público e anonimizado</div></footer><script src="js/main.js"></script><script>
 {
-const data=[
-{t:"Primeiro emprego → Analista pleno",d:"Editei vídeos no meu primeiro emprego e, anos depois, produzi videoaulas para treinamentos.",k:["criatividade","comunicação","atenção aos detalhes"]},
-{t:"Jovem aprendiz → Pleno e sênior",d:"Organizei materiais de aulas práticas durante o Jovem Aprendiz e, posteriormente, ajudei a estruturar trilhas de aprendizagem e cerca de 200 certificações.",k:["organização","responsabilidade","facilitação do aprendizado"]},
-{t:"Atendente de vendas → Estagiária",d:"Explicava questões técnicas de elétrica e cerâmica aos clientes e, depois, passei a traduzir necessidades entre diferentes públicos na tecnologia.",k:["escuta ativa","empatia","comunicação"]},
-{t:"Technical Writer → Hoje",d:"Vivenciei a chegada da IA aos processos e hoje estudo Melhoria Contínua e adoção de IA.",k:["curiosidade","pensamento analítico","iniciativa","adaptabilidade"]}];
-const map=document.getElementById('map'),svg=map.querySelector('svg'),links=[...svg.querySelectorAll('.link')],orbit=svg.querySelector('.orbit'),nodes=[...map.querySelectorAll('.node')],hub=map.querySelector('.hub'),skills=document.getElementById('skills'),cap=document.getElementById('caption');
-let cur=0;
-const draw=()=>{const r=map.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;
-orbit.setAttribute('cx',cx);orbit.setAttribute('cy',cy);orbit.setAttribute('rx',r.width*.36);orbit.setAttribute('ry',r.height*.38);
-nodes.forEach((n,i)=>{const p=n.querySelector('.pt').getBoundingClientRect(),x=p.left+p.width/2-r.left,y=p.top+p.height/2-r.top,mx=(x+cx)/2,my=(y+cy)/2,dx=cx-x,dy=cy-y,sg=i%2?-1:1,qx=mx-dy*.25*sg,qy=my+dx*.25*sg;
-links[i].setAttribute('d',`M${x},${y} Q${qx},${qy} ${cx},${cy}`);links[i].style.setProperty('--len',Math.ceil(links[i].getTotalLength()));});};
-const pick=i=>{cur=i;map.classList.add('has-on');
-nodes.forEach((n,j)=>{n.classList.toggle('on',j===i);n.setAttribute('aria-pressed',j===i)});
-links.forEach((l,j)=>{l.classList.remove('on');if(j===i){void l.getBBox();l.classList.add('on')}});
-skills.innerHTML='';data[i].k.forEach(x=>{const li=document.createElement('li');li.textContent=x;skills.appendChild(li)});
-cap.innerHTML='';const b=document.createElement('b');b.textContent=data[i].t;cap.append(b,data[i].d);};
-nodes.forEach((n,i)=>{n.addEventListener('click',()=>pick(i));n.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches&&cur!==i)pick(i)});n.addEventListener('focus',()=>{if(cur!==i)pick(i)})});
-const ro=new ResizeObserver(draw);ro.observe(map);
-draw();pick(0);
+const EX=[
+{y:"2011",n:"Estúdio",f:"Primeiro emprego, estúdio de foto e filmagem",k:[0,1],d:"Editando vídeos e atendendo quem chegava com momentos importantes, aprendi atenção aos detalhes e cuidado com as expectativas de cada pessoa."},
+{y:"2012",n:"Jovem aprendiz",f:"Jovem aprendiz, CAMP Cubatão + Petrobras",k:[3],d:"Como auxiliar de turma no curso de elétrica, peguei gosto por organizar o aprendizado, com disciplina."},
+{y:"2014",n:"Sodimac",f:"Atendimento na Sodimac",k:[1,2,5],d:"Explicando questões técnicas de elétrica e cerâmica para cada cliente, desenvolvi escuta ativa e aprendi a traduzir o técnico para as pessoas."},
+{y:"2017",n:"AGE | SOC",f:"De estagiária a sênior na AGE Technology",k:[4,3,2,0],d:"Na Central de Ajuda, no eSocial e na universidade corporativa, compartilhar conhecimento virou trabalho. Nas videoaulas, voltou o cuidado com os detalhes da edição."},
+{y:"2022",n:"NDD Tech",f:"NDD Tech",k:[5],d:"Reorganizando uma base de conhecimento pela jornada de quem usa o sistema, aprendi a começar por quem vai utilizar."},
+{y:"2022",n:"Zup | Itaú",f:"Zup Innovation | Itaú",k:[6,2],d:"Entre a migração para o ServiceNow e a chegada da IA, aprendi a testar, medir e ajustar, traduzindo o técnico para públicos diferentes."},
+{y:"hoje",n:"Melhoria e IA",f:"Hoje, estudando melhoria contínua e IA",k:[6,4],now:1,d:"Levo esses fios para Melhoria Contínua e adoção de IA: testar, medir e ajustar, e compartilhar o que aprendo."}];
+const SK=[["atenção aos","detalhes"],["escuta e","empatia"],["traduzir o","técnico"],["organizar o","aprendizado"],["compartilhar","conhecimento"],["começar por","quem usa"],["testar, medir","e ajustar"]];
+const NS="http://www.w3.org/2000/svg",svg=document.getElementById('dial'),cap=document.getElementById('dialcap'),chips=document.getElementById('skchips'),list=document.getElementById('diallist');
+const C={x:380,y:350},RO=250,RI=150,rad=a=>(a-90)*Math.PI/180,pos=(r,a)=>({x:C.x+r*Math.cos(rad(a)),y:C.y+r*Math.sin(rad(a))});
+const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);(par||svg).appendChild(e);return e};
+const sName=i=>SK[i].join(' ');
+EX.forEach((e,i)=>e.a=i*360/EX.length);
+// habilidades ordenadas pelo ângulo médio das experiências que as formaram, para cruzar menos fios
+const mean=i=>{let sx=0,sy=0;EX.forEach(e=>{if(e.k.includes(i)){sx+=Math.cos(rad(e.a));sy+=Math.sin(rad(e.a))}});return (Math.atan2(sy,sx)*180/Math.PI+450)%360};
+const order=SK.map((_,i)=>i).sort((a,b)=>mean(a)-mean(b)),off=mean(order[0]);
+const SA=[];order.forEach((s,j)=>SA[s]=off+j*360/SK.length);
+mk('circle',{class:'ring',cx:C.x,cy:C.y,r:RO});mk('circle',{class:'ring',cx:C.x,cy:C.y,r:RI});
+const fios=[],gF=mk('g',{});
+EX.forEach((e,i)=>e.k.forEach(s=>{const p=pos(RO,e.a),q=pos(RI,SA[s]),ax=Math.cos(rad(e.a))+Math.cos(rad(SA[s])),ay=Math.sin(rad(e.a))+Math.sin(rad(SA[s])),ma=Math.atan2(ay,ax)*180/Math.PI+90,m=pos((RO+RI)/2+20,ma);
+fios.push({e:i,s,el:mk('path',{class:'fio',d:`M${p.x},${p.y} Q${m.x},${m.y} ${q.x},${q.y}`},gF)})}));
+mk('circle',{class:'hub',cx:C.x,cy:C.y,r:74});
+const hubT=mk('text',{class:'hubt',x:C.x,y:C.y-4}),hubS=mk('text',{class:'hubs',x:C.x,y:C.y+20});
+const gE=EX.map((e,i)=>{const g=mk('g',{class:'ex'+(e.now?' now':''),tabindex:0,role:'button','aria-pressed':'false','aria-label':`${e.y}, ${e.f}`}),p=pos(RO,e.a);
+mk('circle',{class:'hit',cx:p.x,cy:p.y,r:34},g);mk('circle',{class:'pt',cx:p.x,cy:p.y,r:e.now?12:10},g);
+const l=pos(RO+30,e.a),cos=Math.cos(rad(e.a)),anc=Math.abs(cos)<.25?'middle':(cos>0?'start':'end'),dy=Math.sin(rad(e.a))<-.6?-14:(Math.sin(rad(e.a))>.6?20:0);
+mk('text',{class:'yr',x:l.x,y:l.y+dy-4,'text-anchor':anc},g).textContent=e.y;
+mk('text',{class:'nm',x:l.x,y:l.y+dy+17,'text-anchor':anc},g).textContent=e.n;return g});
+const gS=SK.map((s,i)=>{const g=mk('g',{class:'sk',tabindex:0,role:'button','aria-pressed':'false','aria-label':sName(i)}),p=pos(RI,SA[i]);
+mk('rect',{x:p.x-56,y:p.y-21,width:112,height:42,rx:21},g);
+mk('text',{x:p.x,y:p.y-3},g).textContent=s[0];mk('text',{x:p.x,y:p.y+13},g).textContent=s[1];return g});
+SK.forEach((s,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=sName(i);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>sel('s',i));li.appendChild(b);chips.appendChild(li)});
+const names=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0];
+EX.forEach(e=>{const li=document.createElement('li');li.textContent=`${e.y} · ${e.f}: ${names(e.k.map(sName))}.`;list.appendChild(li)});
+let cur=null;
+const sel=(type,i)=>{if(cur&&cur[0]===type&&cur[1]===i){cur=null}else cur=[type,i];draw()};
+const draw=()=>{const on=f=>cur&&(cur[0]==='e'?f.e===cur[1]:f.s===cur[1]);
+fios.forEach(f=>{f.el.classList.toggle('on',!!on(f));f.el.classList.toggle('dim',!!cur&&!on(f))});
+const litE=new Set(),litS=new Set();fios.forEach(f=>{if(on(f)){litE.add(f.e);litS.add(f.s)}});
+gE.forEach((g,i)=>{g.classList.toggle('dim',!!cur&&!litE.has(i));g.setAttribute('aria-pressed',cur&&cur[0]==='e'&&cur[1]===i?'true':'false')});
+gS.forEach((g,i)=>{g.classList.toggle('on',!!cur&&litS.has(i));g.classList.toggle('dim',!!cur&&!litS.has(i));g.setAttribute('aria-pressed',cur&&cur[0]==='s'&&cur[1]===i?'true':'false')});
+[...chips.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-pressed',cur&&cur[0]==='s'&&cur[1]===i?'true':'false');b.classList.toggle('lit',!!cur&&litS.has(i))});
+cap.textContent='';const b=document.createElement('b');
+if(!cur){hubT.textContent='Levo comigo';hubS.textContent='toque para explorar';b.textContent='Toque em um ponto ou em uma habilidade';cap.append(b,'Cada fio liga uma experiência a uma habilidade que ela me deu. As que se repetem recebem mais fios.')}
+else if(cur[0]==='e'){const e=EX[cur[1]];hubT.textContent=e.y;hubS.textContent=e.n;b.textContent=e.f;cap.append(b,e.d)}
+else{const i=cur[1],from=EX.filter(e=>e.k.includes(i));hubT.textContent=from.length+' fios';hubS.textContent=sName(i);b.textContent=sName(i);cap.append(b,`Esse fio aparece em ${from.length} momentos: ${names(from.map(e=>e.y==='hoje'?'hoje':e.n+' ('+e.y+')'))}.`)}};
+gE.forEach((g,i)=>{g.addEventListener('click',()=>sel('e',i));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel('e',i)}})});
+gS.forEach((g,i)=>{g.addEventListener('click',()=>sel('s',i));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel('s',i)}})});
+draw();
 }
 </script></body></html>
