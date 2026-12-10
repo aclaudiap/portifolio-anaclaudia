@@ -1,0 +1,314 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e65a32">
+<meta name="description" content="Releitura, com o método Lean Six Sigma, de um projeto real de migração do formulário de atendimento de ferramentas de Martech para o ServiceNow.">
+<title>Migração para o ServiceNow: releitura | Ana Claudia</title>
+<meta name="claude:search" content="Página de case de portfólio que reconta um projeto real de migração de atendimento para o ServiceNow com o método Lean Six Sigma e DMAIC. Mostra Contrato de Melhoria, SIPOC, Árvore CTC, prévias de BPMN, Paretos, Sete Desperdícios, Ishikawa, 5 Porquês, Poka Yoke, plano 5W2H, ciclo PDSA e plano de controle, com marcas que separam o que é real do que é ilustrativo. Estilo de portfólio com faixas laranja, verde e vinho.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Página de releitura: mesmas regras do portfólio + tabelas, marcas e figuras próprias */
+.tag{display:inline-block;font:500 .68rem 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;padding:4px 11px;border-radius:30px;border:2px solid var(--wine);vertical-align:middle;margin:0 6px 6px 0;white-space:nowrap}
+.tag.real{background:var(--wine);color:var(--cream)}.tag.ilu{background:var(--cream);color:var(--wine);border-style:dashed}.tag.rel{background:var(--orange);color:var(--cream);border-color:var(--orange)}
+.dark .tag.real,.orange .tag.real{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 0;max-width:1000px}.legend div{border:2px solid var(--wine);padding:16px 18px;background:#fffaf4;font-size:.95rem}
+.scroll{overflow-x:auto;margin:22px 0}table{border-collapse:collapse;width:100%;background:#fffaf4;border:2px solid var(--wine);font-size:.95rem}th,td{border-bottom:1px solid var(--wine);padding:11px 14px;text-align:left;vertical-align:top}th{background:var(--wine);color:var(--cream);font:500 .74rem 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em}td.n,th.n{text-align:right;white-space:nowrap}tr.tot td{font-weight:600;background:var(--green)}
+.wide table{min-width:860px}
+h3.sub{margin-top:48px}.cap{font-size:.9rem;max-width:850px;margin:6px 0 0}
+.list{max-width:900px;font-size:1.08rem}
+@media(max-width:760px){.legend{grid-template-columns:1fr}}
+</style>
+</head><body><header><nav class="wrap" aria-label="Navegação principal"><a class="brand" href="index.html">ana<span>claudia✳</span></a><div class="links"><a href="index.html">Início</a><a href="quem-sou-eu.html">Quem sou eu</a><a href="experiencias.html">Experiências</a><a href="projetos.html" aria-current="page">Projetos</a><a href="contato.html">Contato</a></div></nav></header><main>
+
+<section class="pagehero"><div class="wrap"><p class="eyebrow">Releitura de case real / Lean Six Sigma · DMAIC</p>
+<h1>Migração do formulário de atendimento para o ServiceNow</h1>
+<p class="lead">Releitura de um projeto real com o método Lean Six Sigma.</p></div></section>
+
+<section class="section"><div class="wrap"><p class="eyebrow">Sobre esta releitura</p><h2>Por que reapresentar este projeto.</h2>
+<div class="grid">
+<div class="tile"><h3>Confidencialidade</h3><p>Os dados reais do projeto são sensíveis e não podem ser compartilhados publicamente.</p></div>
+<div class="tile"><h3>Adequação à LGPD</h3><p>Por exigência da Lei Geral de Proteção de Dados, informações oficiais foram substituídas e combinadas com dados ilustrativos.</p></div>
+<div class="tile"><h3>Métodos aplicados</h3><p>No projeto original, não utilizei métodos e ferramentas como DMAIC, SIPOC e modelagem BPMN no Bizagi. Nesta versão, aplico cada um deles.</p></div>
+<div class="tile"><h3>Por que este projeto</h3><p>Escolhi um projeto com resultado comprovado para demonstrar como eu o conduziria hoje, em uma posição de Melhoria Contínua.</p></div>
+</div>
+<p class="eyebrow" style="margin-top:34px">Como ler este case</p>
+<div class="legend">
+<div><span class="tag real">Real</span><br>Fatos e resultados do projeto original.</div>
+<div><span class="tag ilu">Ilustrativo</span><br>Cenários e números criados para demonstrar a análise.</div>
+<div><span class="tag rel">Releitura</span><br>Aplicação do método como eu a conduziria hoje.</div>
+</div></div></section>
+
+<section class="section dark"><div class="wrap"><p class="eyebrow">Resumo</p><div class="stats">
+<div><strong>~40</strong><span>chamados por semana, com picos na Black Friday e em campanhas <span class="tag real">Real</span></span></div>
+<div><strong>3</strong><span>ferramentas: banco de imagens, CMS e testes A/B <span class="tag real">Real</span></span></div>
+<div><strong>3 → 1,5</strong><span>dias de SLA, em conjunto com a reorganização do time <span class="tag real">Real</span></span></div>
+<div><strong>10%</strong><span>do tempo de um chamado correspondia a trabalho efetivo do time <span class="tag ilu">Ilustrativo</span></span></div>
+</div></div></section>
+
+<section class="section"><div class="wrap"><p class="eyebrow">01 / Contexto <span class="tag real">Real</span></p><h2>Um formulário único para três ferramentas.</h2>
+<p class="lead">Eu integrava o time de governança de três ferramentas de Martech. Todas as solicitações chegavam por um único formulário no Microsoft Forms, com um campo para indicar a ferramenta, e seguiam o mesmo fluxo, embora cada ferramenta tivesse regras próprias.</p>
+<div class="grid">
+<div class="tile"><h3>Liberação de acesso</h3><p>Verificação da habilitação da área solicitante e do certificado do treinamento obrigatório, condição para liberar o acesso.</p></div>
+<div class="tile"><h3>Controle de acesso</h3><p>Limpeza das bases e encerramento de acessos ao fim de cada contrato, evitando uso fora do prazo autorizado.</p></div>
+<div class="tile"><h3>Esclarecimento de dúvidas</h3><p>Orientações sobre regras de uso, como o acesso de agências parceiras, permitido com restrições.</p></div>
+<div class="tile"><h3>Tratamento de falhas</h3><p>Registro e encaminhamento de falhas das ferramentas, cuja solução dependia do fornecedor.</p></div>
+</div>
+
+<h3 class="sub">Como o projeto começou</h3>
+<p class="list">A migração para o ServiceNow foi uma ideia da liderança técnica, ainda em fase inicial. Era preciso avaliar se a solução compensava, quais seriam os custos e as licenças necessárias e qual seria a complexidade de implantação. Como a liderança e o time estavam sem disponibilidade, assumi a iniciativa junto com as minhas atividades de documentação. Meu interesse era melhorar a documentação e reduzir chamados com materiais claros e completos. Para isso, fiz os treinamentos do ServiceNow, estudei a ferramenta e a criação de formulários e, em seguida, iniciei o mapeamento do processo.</p>
+
+<h3 class="sub">Por que o prazo de atendimento era excedido?</h3>
+<ul class="list">
+<li>Não havia registro de quem atendia cada chamado. Não era possível identificar, por exemplo, quem havia tratado a solicitação de um usuário em determinada data.</li>
+<li>O SLA continuava contando enquanto o chamado aguardava retorno do solicitante ou do fornecedor.</li>
+<li>Um mesmo chamado podia reunir várias dúvidas, o que impedia o acompanhamento de cada uma.</li>
+</ul>
+
+<h3 class="sub">O que foi feito</h3>
+<ol class="list">
+<li>Capacitação no ServiceNow: treinamentos e estudo da criação de formulários.</li>
+<li>Entrevistas com o time para entender o fluxo atual e analisar cada campo do formulário: como era preenchido, onde impactava, quais dados alimentavam os dashboards, quais eram dispensáveis e quais eram descartados, embora pudessem ser aproveitados.</li>
+<li>Mapeamento do fluxo e dos tipos de chamado.</li>
+<li>Criação de um item e de um fluxo para cada ferramenta, com critérios de entrada próprios.</li>
+<li>Inclusão das etapas "devolvido ao solicitante" e "aguardando terceiro", que pausam o SLA.</li>
+<li>Testes, documentação e treinamento do time e dos solicitantes.</li>
+<li>Acompanhamento do SLA em dashboard.</li>
+</ol>
+
+<h3 class="sub">O que a rastreabilidade revelou</h3>
+<div class="grid">
+<div class="tile"><h3>Volume concentrado</h3><p>O banco de imagens, considerado a ferramenta mais simples, era a que mais gerava chamados: erros de formato de mídia, falhas de upload, limite de tamanho, tipos de arquivo não aceitos e uso indevido como repositório de arquivos.</p></div>
+<div class="tile"><h3>Distribuição desigual</h3><p>Sem uma regra de distribuição, a demanda se concentrava em poucas pessoas. Em um mesmo dia, havia diferença de 3 para 9 chamados atendidos entre integrantes do time, o que motivou a reorganização da equipe.</p></div>
+<div class="tile"><h3>Sazonalidade</h3><p>O histórico passou a mostrar os meses de pico, como a Black Friday e as grandes campanhas, permitindo que o time se planejasse com antecedência.</p></div>
+<div class="tile"><h3>Resultado</h3><p>Chamados rastreáveis e com responsável definido. Em conjunto com a reorganização do time, o SLA médio caiu de cerca de 3 para 1,5 dia.</p></div>
+</div>
+<a class="btn" href="case-servicenow.html">Ler o relato original do case ↗</a></div></section>
+
+<section class="section green"><div class="wrap"><p class="eyebrow">02 / Cenário <span class="tag ilu">Ilustrativo</span></p><h2>Um chamado típico em semana de alta demanda.</h2>
+<p class="lead">Os nomes e o cenário a seguir são fictícios e ilustram como o fluxo anterior transformava minutos de trabalho em dias de espera.</p>
+<style>.days{list-style:none;padding:0;margin:26px 0 0;border-top:2px solid var(--wine);max-width:950px}.days li{margin:0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:2px solid var(--wine)}.days b{font:700 1.15rem 'Space Grotesk',sans-serif;letter-spacing:-.03em}@media(max-width:640px){.days li{grid-template-columns:1fr;gap:4px}}</style>
+<ol class="days">
+<li><b>Segunda, 9h</b><span>Na semana da Black Friday, entram 70 chamados, quase o dobro de uma semana comum, todos na mesma fila e sem classificação.</span></li>
+<li><b>Segunda, 10h</b><span>Maria, de uma agência parceira, abre um único chamado com três assuntos: acesso ao CMS, uma dúvida sobre aprovação de publicação e uma falha no banco de imagens.</span></li>
+<li><b>Segunda, 16h</b><span>José, analista do time, assume o chamado e identifica que falta o certificado do treinamento e o solicita por e-mail. O chamado fica parado, e o SLA continua contando.</span></li>
+<li><b>Terça</b><span>A falha no banco de imagens depende do fornecedor, que responde apenas na quarta-feira. A dúvida sobre publicação não é tratada.</span></li>
+<li><b>Quinta</b><span>O chamado é encerrado com quase 3 dias. Quando João, coordenador do time, pergunta quantos chamados aguardam o fornecedor, não há como responder.</span></li>
+</ol></div></section>
+
+<section class="section"><div class="wrap"><p class="eyebrow">03 / Abordagem original e releitura <span class="tag rel">Releitura</span></p><h2>Da experiência prática ao método estruturado.</h2>
+<p class="lead">No projeto original, as decisões partiram da experiência e da observação. Com o DMAIC, as causas seriam identificadas mais cedo e os ganhos, comprovados com dados.</p>
+<div class="scroll"><table><thead><tr><th>Fase</th><th>Projeto original</th><th>Releitura</th></tr></thead><tbody>
+<tr><td><b>Definir</b></td><td>Entendimento do problema com a liderança</td><td>Contrato de Melhoria, SIPOC, Voz do Cliente e Árvore CTC</td></tr>
+<tr><td><b>Medir</b></td><td>SLA de cerca de 3 dias, sem dados por tipo</td><td>BPMN do processo atual, coleta por tipo, Pareto</td></tr>
+<tr><td><b>Analisar</b></td><td>Fluxo único, sem responsável, SLA contando nas esperas</td><td>Tempos por etapa, Sete Desperdícios, Ishikawa, 5 Porquês, priorização pelo Pareto</td></tr>
+<tr><td><b>Melhorar</b></td><td>Item e fluxo por ferramenta, devolução e pausas de SLA</td><td>BPMN do processo futuro, Poka Yoke, 5W2H, ciclo PDSA</td></tr>
+<tr><td><b>Controlar</b></td><td>Dashboard de SLA e de chamados por pessoa</td><td>Gráfico de tendência, trabalho padrão, plano de controle</td></tr>
+</tbody></table></div></div></section>
+
+<section class="section green"><div class="wrap"><p class="eyebrow">04 / Definir <span class="tag rel">Releitura</span></p><h2>Definição do problema e do escopo.</h2>
+<h3>Contrato de Melhoria</h3>
+<div class="grid">
+<div class="tile"><h3>Problema</h3><p>Chamados de acesso, dúvidas e falhas das três ferramentas levam, em média, cerca de 3 dias. Não é possível identificar o responsável por cada chamado nem separar o tempo de espera por solicitante ou fornecedor.</p></div>
+<div class="tile"><h3>Meta</h3><p>SLA médio de até 1,5 dia, 100% dos chamados com tipo e responsável definidos e esperas externas separadas do tempo do time.</p></div>
+<div class="tile"><h3>Escopo</h3><p>Liberação e controle de acesso, dúvidas e falhas das três ferramentas. Fora do escopo: contratos com fornecedores e evolução das ferramentas.</p></div>
+<div class="tile"><h3>Equipe</h3><p>Condução do projeto, liderança técnica, time de governança e representantes das áreas solicitantes.</p></div>
+</div>
+<h3 class="sub">SIPOC</h3>
+<div class="scroll wide"><table><thead><tr><th>Fornecedores</th><th>Entradas</th><th>Processo</th><th>Saídas</th><th>Clientes</th></tr></thead><tbody>
+<tr><td>Áreas internas e agências</td><td>Chamado com tipo e ferramenta</td><td>1. Abrir chamado</td><td>Acesso liberado ou negado</td><td>Usuários internos</td></tr>
+<tr><td>Plataforma de treinamento</td><td>Certificado do treinamento</td><td>2. Classificar o tipo</td><td>Acesso encerrado ao fim do contrato</td><td>Agências parceiras</td></tr>
+<tr><td>Área de contratos</td><td>Área habilitada e vigência</td><td>3. Validar elegibilidade</td><td>Dúvida respondida</td><td>Time de governança e liderança</td></tr>
+<tr><td>Fornecedores das ferramentas</td><td>Retorno sobre falhas</td><td>4. Executar ou encaminhar</td><td>Falha resolvida</td><td></td></tr>
+<tr><td></td><td></td><td>5. Encerrar</td><td>Histórico rastreável</td><td></td></tr>
+</tbody></table></div>
+<h3 class="sub">Voz do Cliente → Árvore CTC</h3>
+<div class="scroll"><table><thead><tr><th>Voz do Cliente</th><th>Crítico para o cliente (CTC)</th><th>Indicador</th></tr></thead><tbody>
+<tr><td>"O atendimento demora."</td><td>Prazo de atendimento</td><td>SLA do time e tempo total do chamado</td></tr>
+<tr><td>"Não sei o status da minha solicitação."</td><td>Visibilidade do status</td><td>% de chamados com status atualizado</td></tr>
+<tr><td>"Enviei várias dúvidas e nem todas foram respondidas."</td><td>Um assunto por chamado</td><td>% de chamados com mais de um assunto</td></tr>
+<tr><td>"Acessos continuam ativos após o fim do contrato."</td><td>Controle de acesso</td><td>Acessos ativos fora da vigência (meta: zero)</td></tr>
+</tbody></table></div></div></section>
+
+<section class="section"><div class="wrap"><p class="eyebrow">05 / Medir <span class="tag rel">Releitura</span> <span class="tag ilu">Dados ilustrativos</span></p><h2>Linha de base do processo atual.</h2>
+<style>.lanes{border:2px solid var(--wine);background:#fffaf4;margin:22px 0 6px}.lane{display:grid;grid-template-columns:150px minmax(0,1fr);border-bottom:2px solid var(--wine)}.lane:last-child{border-bottom:0}.lane>b{font:500 .72rem 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;padding:14px;border-right:2px solid var(--wine);background:var(--green);display:flex;align-items:center}.lane>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px}.st{border:2px solid var(--wine);border-radius:10px;padding:7px 11px;font-size:.84rem;background:var(--cream)}.st.ev{border-radius:30px}.st.gw{background:var(--orange);color:var(--cream);border-color:var(--orange)}.st.pain{border-style:dashed;background:transparent;font-style:italic}.ar{font-family:'IBM Plex Mono',monospace}.lanes.out .lane>b{background:#ddd6cc}@media(max-width:640px){.lane{grid-template-columns:1fr}.lane>b{border-right:0;border-bottom:2px solid var(--wine)}}</style>
+<h3>BPMN do processo atual</h3>
+<p class="cap">Prévia simplificada da estrutura. O diagrama completo, modelado no Bizagi, substituirá esta prévia.</p>
+<div class="lanes" role="img" aria-label="Prévia do processo atual em raias">
+<div class="lane"><b>Solicitante</b><div><span class="st ev">Início: necessidade</span><span class="ar">→</span><span class="st">Preencher formulário único</span><span class="st pain">vários assuntos por chamado</span></div></div>
+<div class="lane"><b>Time de governança</b><div><span class="st">Fila única</span><span class="st pain">sem responsável</span><span class="ar">→</span><span class="st">Analisar e classificar</span><span class="ar">→</span><span class="st gw">Completo?</span><span class="ar">→</span><span class="st gw">Tipo?</span><span class="ar">→</span><span class="st">Liberar · Controlar · Orientar · Encaminhar falha</span><span class="ar">→</span><span class="st ev">Encerrar</span></div></div>
+</div>
+<div class="lanes out"><div class="lane"><b>Fornecedor (pool externo)</b><div><span class="st">Corrigir falha</span><span class="st pain">SLA do time continua contando</span></div></div></div>
+
+<h3 class="sub">Linha de base: 480 chamados em 12 semanas</h3>
+<style>.bars{max-width:900px;margin:18px 0}.bar{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--wine);font-size:.95rem}.bar i{display:block;height:20px;background:var(--orange);border:2px solid var(--wine)}.bar.lo i{background:var(--green)}.bar span:last-child{text-align:right;font-family:'IBM Plex Mono',monospace;font-size:.82rem;white-space:nowrap}@media(max-width:640px){.bar{grid-template-columns:minmax(0,1fr) 80px}.bar>div{grid-column:1/-1;order:3}}</style>
+<div class="grid">
+<div><p class="eyebrow">Por ferramenta</p><div class="bars">
+<div class="bar"><span>Banco de imagens</span><div><i style="width:100%"></i></div><span>250 · 52%</span></div>
+<div class="bar lo"><span>CMS</span><div><i style="width:58%"></i></div><span>144 · 30%</span></div>
+<div class="bar lo"><span>Testes A/B</span><div><i style="width:34%"></i></div><span>86 · 18%</span></div></div></div>
+<div><p class="eyebrow">Por tipo</p><div class="bars">
+<div class="bar"><span>Liberação de acesso</span><div><i style="width:100%"></i></div><span>182 · 38%</span></div>
+<div class="bar lo"><span>Dúvidas</span><div><i style="width:71%"></i></div><span>130 · 27%</span></div>
+<div class="bar lo"><span>Falhas</span><div><i style="width:60%"></i></div><span>110 · 23%</span></div>
+<div class="bar lo"><span>Controle de acesso</span><div><i style="width:32%"></i></div><span>58 · 12%</span></div></div></div>
+</div>
+<h3 class="sub">Pareto: três motivos concentram 80% dos atrasos</h3>
+<p class="cap">Base: 210 chamados com mais de 2 dias. Em laranja, os motivos que somam 80%.</p>
+<div class="bars">
+<div class="bar"><span>Aguardando certificado ou informação do solicitante</span><div><i style="width:100%"></i></div><span>72 · 34%</span></div>
+<div class="bar"><span>Na fila sem responsável</span><div><i style="width:75%"></i></div><span>54 · 60% ac.</span></div>
+<div class="bar"><span>Aguardando o fornecedor</span><div><i style="width:57%"></i></div><span>41 · 80% ac.</span></div>
+<div class="bar lo"><span>Vários assuntos no mesmo chamado</span><div><i style="width:35%"></i></div><span>25 · 92% ac.</span></div>
+<div class="bar lo"><span>Outros</span><div><i style="width:25%"></i></div><span>18 · 100%</span></div></div>
+<h3 class="sub">Pareto do banco de imagens: regras de arquivo somam 82%</h3>
+<p class="cap">Os motivos são reais; as quantidades são ilustrativas.</p>
+<div class="bars">
+<div class="bar"><span>Erro de formato de mídia</span><div><i style="width:100%"></i></div><span>70 · 28%</span></div>
+<div class="bar"><span>Falha no upload</span><div><i style="width:79%"></i></div><span>55 · 50% ac.</span></div>
+<div class="bar"><span>Arquivo acima do limite de tamanho</span><div><i style="width:64%"></i></div><span>45 · 68% ac.</span></div>
+<div class="bar"><span>Tipo de arquivo não aceito</span><div><i style="width:50%"></i></div><span>35 · 82% ac.</span></div>
+<div class="bar lo"><span>Uso como repositório de arquivos</span><div><i style="width:36%"></i></div><span>25 · 92% ac.</span></div>
+<div class="bar lo"><span>Solicitações de acesso</span><div><i style="width:29%"></i></div><span>20 · 100%</span></div></div>
+</div></section>
+
+<section class="section green"><div class="wrap"><p class="eyebrow">06 / Analisar <span class="tag rel">Releitura</span></p><h2>Identificação das causas raiz.</h2>
+<style>.vsm{display:flex;height:58px;border:2px solid var(--wine);margin:20px 0 10px;max-width:1000px}.vsm span{border-right:2px solid var(--wine)}.vsm span:last-child{border-right:0}.w-int{background:#ddd6cc}.w-ext{background:repeating-linear-gradient(45deg,var(--cream) 0 6px,#e9d9c8 6px 12px)}.work{background:var(--orange)}.key{display:flex;flex-wrap:wrap;gap:16px;font-size:.88rem;margin-bottom:6px}.key i{display:inline-block;width:16px;height:16px;border:2px solid var(--wine);vertical-align:-3px;margin-right:6px}.fish{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}.fish div{border:2px solid var(--wine);background:var(--cream);padding:18px}.fish b{font:700 1.15rem 'Space Grotesk',sans-serif;display:block;margin-bottom:6px}.effect{background:var(--wine);color:var(--cream);padding:16px 20px;font:700 1.2rem 'Space Grotesk',sans-serif;max-width:1000px}@media(max-width:760px){.fish{grid-template-columns:1fr}}</style>
+<h3>Tempos por etapa: 10% do tempo era trabalho efetivo <span class="tag ilu">Ilustrativo</span></h3>
+<div class="vsm" role="img" aria-label="Linha do tempo de 3 dias: fila 0,8; triagem 0,1; espera pelo solicitante 1,0; espera pelo fornecedor 0,6; execução 0,2; encerramento 0,3">
+<span class="w-int" style="width:26.7%"></span><span class="work" style="width:3.3%"></span><span class="w-ext" style="width:33.3%"></span><span class="w-ext" style="width:20%"></span><span class="work" style="width:6.7%"></span><span class="w-int" style="width:10%"></span></div>
+<div class="key"><span><i class="work"></i>Trabalho do time</span><span><i class="w-int"></i>Desperdício de espera interna</span><span><i class="w-ext"></i>Desperdício de espera externa (solicitante ou fornecedor)</span></div>
+<div class="scroll"><table><thead><tr><th>Etapa</th><th class="n">Tempo médio</th><th>Classificação</th></tr></thead><tbody>
+<tr><td>Fila até a atribuição</td><td class="n">0,8 dia</td><td>Desperdício: espera interna</td></tr>
+<tr><td>Análise e triagem</td><td class="n">0,1 dia</td><td>Trabalho</td></tr>
+<tr><td>Espera pelo solicitante</td><td class="n">1,0 dia</td><td>Desperdício: espera externa</td></tr>
+<tr><td>Espera pelo fornecedor (apenas falhas, diluída na média)</td><td class="n">0,6 dia</td><td>Desperdício: espera externa</td></tr>
+<tr><td>Execução</td><td class="n">0,2 dia</td><td>Trabalho</td></tr>
+<tr><td>Encerramento</td><td class="n">0,3 dia</td><td>Desperdício: espera interna</td></tr>
+<tr class="tot"><td>Total</td><td class="n">3,0 dias</td><td>Trabalho: 0,3 dia (10%)</td></tr>
+</tbody></table></div>
+<p class="cap">Dos 3 dias, 1,6 dia correspondia a esperas que não dependiam do time, mas eram contabilizadas no SLA.</p>
+
+<h3 class="sub">Sete Desperdícios do Lean no processo</h3>
+<div class="scroll"><table><thead><tr><th>Desperdício</th><th>Como aparecia no processo</th></tr></thead><tbody>
+<tr><td><b>Espera</b></td><td>Chamados parados na fila sem responsável e aguardando retorno do solicitante ou do fornecedor.</td></tr>
+<tr><td><b>Defeitos</b></td><td>Chamados abertos sem as informações ou o certificado exigidos, gerando retrabalho de solicitação.</td></tr>
+<tr><td><b>Movimentação</b></td><td>Trocas de e-mail e mensagens para completar informações fora do fluxo do chamado.</td></tr>
+<tr><td><b>Estoque</b></td><td>Fila acumulada de chamados sem classificação, sobretudo em semanas de pico.</td></tr>
+<tr><td><b>Processamento excessivo</b></td><td>Campos do formulário preenchidos, mas não utilizados, identificados nas entrevistas com o time. <span class="tag real">Real</span></td></tr>
+</tbody></table></div>
+
+<h3 class="sub">Diagrama de Ishikawa (6M)</h3>
+<div class="effect">Efeito: tempo médio de atendimento de cerca de 3 dias</div>
+<div class="fish">
+<div><b>Método</b>Um formulário e um fluxo para três ferramentas com regras diferentes; ausência de regra de distribuição.</div>
+<div><b>Máquina</b>O formulário não exigia anexos nem certificado, não registrava responsável e não pausava o SLA.</div>
+<div><b>Mão de obra</b>Demanda concentrada em poucas pessoas; solicitantes sem conhecimento das regras do banco de imagens.</div>
+<div><b>Material</b>Ausência de guia de formatos e tamanhos aceitos e de política de uso da ferramenta.</div>
+<div><b>Medida</b>SLA incluía esperas externas; não havia histórico por ferramenta, tipo ou mês.</div>
+<div><b>Meio</b>Picos sazonais de demanda e dependência do fornecedor no tratamento de falhas.</div>
+</div>
+
+<h3 class="sub">5 Porquês: duas causas raiz</h3>
+<div class="grid">
+<div class="tile"><p class="eyebrow">Por que o atendimento levava 3 dias?</p><ol><li>Porque o chamado passava a maior parte do tempo parado.</li><li>Porque aguardava atribuição, retorno do solicitante ou do fornecedor.</li><li>Porque não tinha responsável definido e chegava sem as informações exigidas pela ferramenta.</li><li>Porque havia um único formulário para três ferramentas com regras diferentes.</li><li>Porque o fluxo não havia sido desenhado a partir das regras de cada ferramenta.</li></ol><p><b>Causa raiz 1:</b> o fluxo não refletia as regras de cada ferramenta nem atribuía um responsável a cada chamado.</p></div>
+<div class="tile"><p class="eyebrow">Por que a ferramenta mais simples gerava mais chamados?</p><ol><li>Porque os uploads falhavam com frequência.</li><li>Porque os arquivos estavam fora do formato, do tamanho ou do tipo aceitos.</li><li>Porque os usuários não conheciam essas regras.</li><li>Porque elas não estavam disponíveis no momento do upload.</li><li>Porque as regras de uso não haviam sido documentadas para os usuários.</li></ol><p><b>Causa raiz 2:</b> ausência de orientação e de política de uso no ponto de uso, uma lacuna de gestão do conhecimento.</p></div>
+</div>
+<p class="cap"><b>Carga por pessoa</b> <span class="tag ilu">Ilustrativo</span> Em um time de quatro pessoas, duas concentravam 72% dos chamados. As solicitações do banco de imagens tendiam a ficar com quem já conhecia a ferramenta.</p>
+
+<h3 class="sub">Priorização pelo Pareto</h3>
+<div class="scroll"><table><thead><tr><th>Motivo (ordem do Pareto)</th><th class="n">% dos atrasos</th><th>Ação</th></tr></thead><tbody>
+<tr><td>Aguardando certificado ou informação do solicitante</td><td class="n">34%</td><td>Item por ferramenta com campos e certificado obrigatórios</td></tr>
+<tr><td>Na fila sem responsável</td><td class="n">26%</td><td>Responsável obrigatório e distribuição por rodízio</td></tr>
+<tr><td>Aguardando o fornecedor</td><td class="n">20%</td><td>Status "Aguardando terceiro", com pausa do SLA</td></tr>
+<tr><td>Vários assuntos no mesmo chamado</td><td class="n">12%</td><td>Um assunto por chamado</td></tr>
+</tbody></table></div>
+<p class="cap">As três primeiras ações atacam os motivos que somam 80% dos atrasos. Em paralelo, o Pareto do banco de imagens indica uma ação própria: guia de formatos e política de uso, voltada às regras de arquivo que somam 82% dos chamados da ferramenta.</p></div></section>
+
+<section class="section"><div class="wrap"><p class="eyebrow">07 / Melhorar <span class="tag rel">Releitura</span></p><h2>Redesenho do processo por ferramenta.</h2>
+<h3>BPMN do processo futuro</h3>
+<p class="cap">Prévia simplificada. O diagrama completo, com o subprocesso do banco de imagens detalhado, será modelado no Bizagi.</p>
+<div class="lanes" role="img" aria-label="Prévia do processo futuro em raias">
+<div class="lane"><b>Solicitante</b><div><span class="st ev">Início</span><span class="ar">→</span><span class="st">Selecionar a ferramenta no catálogo</span><span class="ar">→</span><span class="st">Preencher o item (um assunto, anexos e certificado obrigatórios)</span><span class="st pain">acesso ao guia de formatos</span></div></div>
+<div class="lane"><b>Time de governança</b><div><span class="st gw">Qual ferramenta?</span><span class="ar">→</span><span class="st">Banco de imagens · CMS · Testes A/B</span><span class="ar">→</span><span class="st">Atribuir responsável por rodízio</span><span class="ar">→</span><span class="st gw">Atende aos critérios?</span><span class="st pain">não: devolver com SLA pausado</span><span class="ar">→</span><span class="st gw">Tipo?</span><span class="ar">→</span><span class="st ev">Encerrar e registrar</span></div></div>
+<div class="lane"><b>Time (fluxo preventivo)</b><div><span class="st ev">Contrato vence em 7 dias</span><span class="ar">→</span><span class="st">Revisar e encerrar acessos</span></div></div>
+</div>
+<div class="lanes out"><div class="lane"><b>Fornecedor (pool externo)</b><div><span class="st">Corrigir falha</span><span class="st pain">aguardando terceiro: SLA pausado</span></div></div></div>
+
+<h3 class="sub">Principais mudanças</h3>
+<div class="scroll"><table><thead><tr><th>Processo atual</th><th>Processo futuro</th></tr></thead><tbody>
+<tr><td>Um formulário para três ferramentas</td><td>Um item e um fluxo por ferramenta</td></tr>
+<tr><td>Sem responsável registrado</td><td>Responsável obrigatório, com distribuição por rodízio</td></tr>
+<tr><td>SLA contando durante as esperas</td><td>SLA pausado ao aguardar o solicitante ou o fornecedor</td></tr>
+<tr><td>Vários assuntos em um chamado</td><td>Um assunto por chamado</td></tr>
+<tr><td>Regras do banco de imagens conhecidas apenas pelo time</td><td>Guia de formatos e política de uso disponíveis no ponto de uso</td></tr>
+<tr><td>Fim de contrato identificado após o vencimento</td><td>Alerta 7 dias antes do vencimento</td></tr>
+</tbody></table></div>
+
+<h3 class="sub">Poka Yoke: prevenir o erro na abertura do chamado</h3>
+<p class="cap">Mecanismos à prova de erro aplicados ao formulário, para que o chamado chegue completo ao time.</p>
+<div class="grid">
+<div class="tile"><h3>Campos obrigatórios</h3><p>Cada ferramenta exige as informações de que precisa; o chamado não é enviado sem elas.</p></div>
+<div class="tile"><h3>Certificado como condição</h3><p>Solicitações de acesso só podem ser enviadas com o certificado do treinamento anexado.</p></div>
+<div class="tile"><h3>Um assunto por chamado</h3><p>O formulário aceita um único tipo de solicitação, evitando chamados com vários assuntos.</p></div>
+<div class="tile"><h3>Orientação no ponto de uso</h3><p>Formatos, tamanhos e tipos de arquivo aceitos aparecem no próprio item do banco de imagens.</p></div>
+</div>
+
+<h3 class="sub">Plano de ação 5W2H <span class="tag ilu">Ilustrativo</span></h3>
+<div class="scroll wide"><table><thead><tr><th>O quê</th><th>Por quê</th><th>Quem</th><th>Quando</th><th>Onde</th><th>Como</th><th>Quanto</th></tr></thead><tbody>
+<tr><td>Item e fluxo por ferramenta</td><td>Cada ferramenta tem regras próprias</td><td>Condução do projeto e liderança técnica</td><td>Semanas 1 a 3</td><td>ServiceNow</td><td>Campos obrigatórios por ferramenta e tipo</td><td>Horas do time</td></tr>
+<tr><td>Responsável e rodízio</td><td>Eliminar chamados parados e equilibrar a carga</td><td>Liderança do time</td><td>Semana 3</td><td>ServiceNow</td><td>Atribuição obrigatória e regra de rodízio</td><td>Horas do time</td></tr>
+<tr><td>Status com pausa do SLA</td><td>Separar o tempo do time das esperas externas</td><td>Condução do projeto e liderança técnica</td><td>Semana 3</td><td>ServiceNow</td><td>Status "Aguardando solicitante" e "Aguardando terceiro"</td><td>Horas do time</td></tr>
+<tr><td>Guia do banco de imagens</td><td>Reduzir chamados evitáveis</td><td>Condução do projeto</td><td>Semanas 2 e 3</td><td>Base de conhecimento</td><td>Formatos, tamanhos, tipos aceitos e política de uso</td><td>Horas do time</td></tr>
+<tr><td>Treinamento</td><td>Garantir a adoção do novo processo</td><td>Condução do projeto</td><td>Semana 4</td><td>Reuniões e base de conhecimento</td><td>Sessão com o time e comunicado com o guia aos solicitantes</td><td>Horas do time</td></tr>
+<tr><td>Piloto</td><td>Validar antes da implantação completa</td><td>Condução do projeto e time</td><td>Semanas 4 e 5</td><td>ServiceNow</td><td>Ciclo PDSA de duas semanas apenas com o banco de imagens</td><td>Horas do time</td></tr>
+</tbody></table></div>
+<h3 class="sub">Piloto em ciclo PDSA <span class="tag ilu">Ilustrativo</span></h3>
+<p class="cap">O piloto começa pelo banco de imagens, a ferramenta de maior volume, para que os ganhos apareçam rapidamente e apoiem a expansão para as demais.</p>
+<div class="grid">
+<div class="tile"><h3>Plan (planejar)</h3><p>Hipótese: com campos obrigatórios e guia de formatos, os chamados do banco de imagens chegam completos e o volume cai. Meta do piloto: SLA do time de até 1,5 dia.</p></div>
+<div class="tile"><h3>Do (executar)</h3><p>Duas semanas com o novo item do banco de imagens, mantendo as demais ferramentas no fluxo anterior.</p></div>
+<div class="tile"><h3>Study (estudar)</h3><p>Comparação com a linha de base: SLA, chamados devolvidos e chamados por motivo de arquivo.</p></div>
+<div class="tile"><h3>Act (agir)</h3><p>Ajuste dos campos e do guia com base nos resultados e expansão do modelo para o CMS e os testes A/B.</p></div>
+</div></div></section>
+
+<section class="section green"><div class="wrap"><p class="eyebrow">08 / Controlar <span class="tag rel">Releitura</span></p><h2>Sustentação dos resultados.</h2>
+<div class="scroll wide"><table><thead><tr><th>Indicador</th><th>Meta</th><th>Frequência</th><th>Responsável</th><th>Ação se sair da meta</th></tr></thead><tbody>
+<tr><td>SLA do time (sem esperas externas)</td><td>até 1,5 dia</td><td>Semanal</td><td>Liderança do time</td><td>Analisar os chamados fora do prazo</td></tr>
+<tr><td>Tempo total do chamado</td><td>acompanhar a tendência</td><td>Semanal</td><td>Liderança do time</td><td>Atuar sobre a maior espera</td></tr>
+<tr><td>% de chamados com responsável</td><td>100%</td><td>Semanal</td><td>Liderança do time</td><td>Revisar a regra de atribuição</td></tr>
+<tr><td>Diferença de carga entre pessoas</td><td>até 1,5 vez</td><td>Semanal</td><td>Liderança do time</td><td>Revisar o rodízio</td></tr>
+<tr><td>Chamados do banco de imagens por motivo</td><td>redução dos motivos ligados a arquivos</td><td>Mensal</td><td>Responsável pelo guia</td><td>Atualizar o guia</td></tr>
+<tr><td>Acessos fora da vigência</td><td>zero</td><td>Mensal</td><td>Time de governança</td><td>Revisar o alerta de contrato</td></tr>
+</tbody></table></div>
+<div class="grid">
+<div class="tile"><h3>Gráfico de tendência</h3><p>SLA médio semanal acompanhado ao longo do tempo, com a meta de 1,5 dia como referência, para identificar mudanças de comportamento.</p></div>
+<div class="tile"><h3>Trabalho padrão</h3><p>Critérios de entrada, guia do banco de imagens e procedimento do time documentados na base de conhecimento, com revisão trimestral.</p></div>
+<div class="tile"><h3>Plano para picos</h3><p>Com base no histórico mensal, o time revisa a capacidade quatro semanas antes da Black Friday e das grandes campanhas.</p></div>
+</div>
+<h3 class="sub">Resultado</h3>
+<ul class="list">
+<li><span class="tag real">Real</span> SLA médio de cerca de 3 para 1,5 dia; chamados rastreáveis e com responsável; visibilidade da carga por pessoa e dos meses de pico.</li>
+<li><span class="tag ilu">Ilustrativo</span> Redução de 30% nos chamados do banco de imagens após o guia; diferença de carga entre pessoas de 3 vezes para 1,3 vez com o rodízio.</li>
+</ul></div></section>
+
+<section class="section"><div class="wrap"><p class="eyebrow">09 / Contribuições do método</p><h2>O que o DMAIC acrescentaria ao projeto.</h2>
+<div class="grid">
+<div class="tile"><h3>Diagnóstico mais rápido</h3><p>O Pareto e a análise de tempos por etapa mostrariam, nas primeiras semanas, que o problema estava nas esperas, e não na produtividade do time.</p></div>
+<div class="tile"><h3>Medição mais transparente</h3><p>Com a pausa do SLA, parte da melhora vem de deixar de contabilizar as esperas externas. Por isso, eu acompanharia duas medidas: o SLA do time e o tempo total percebido pelo solicitante.</p></div>
+<div class="tile"><h3>Tratamento da causa</h3><p>O guia do banco de imagens reduz o volume de chamados, em vez de apenas acelerar o atendimento.</p></div>
+<div class="tile"><h3>Comprovação dos ganhos</h3><p>Linha de base, gráfico de tendência, trabalho padrão e plano de controle sustentam o resultado com dados.</p></div>
+</div>
+<h3 class="sub">Aprendizados</h3>
+<ul class="list">
+<li>A adoção de uma ferramenta depende de documentação e capacitação.</li>
+<li>Visibilidade é pré-requisito da melhoria: equilibrar a carga e planejar os picos só foi possível depois de medir.</li>
+<li>Uma ferramenta considerada simples pode gerar alto volume de chamados quando suas regras não estão claras para os usuários.</li>
+<li>Um fluxo único para demandas diferentes parece simples, mas transfere a complexidade para o time.</li>
+</ul></div></section>
+
+<section class="section green"><div class="wrap"><p class="eyebrow">Formação aplicada neste case</p><h2>Métodos estudados.</h2>
+<ul class="list">
+<li><b>Lean Seis Sigma Yellow Belt</b>, FM2S, 24 horas, acreditado pelo Council for Six Sigma Certification, concluído em dez/2026. <a href="https://ead.fm2s.com.br/verify/b38abe311b40863d6061ed7b5a2c01932b119fde" target="_blank" rel="noopener">Verificar credencial ↗</a></li>
+<li><b>Modelagem de processos com o Bizagi</b>, UFV, dez/2026.</li>
+<li><b>MBA em Gestão da Qualidade e Processos</b>, FM2S, em andamento.</li>
+</ul></div></section>
+
+<section class="section orange"><div class="wrap"><p class="note">Releitura de um projeto real. O resultado é verdadeiro; cenários, números de análise e artefatos marcados como ilustrativos foram criados para demonstrar o método. O projeto original não seguiu formalmente o DMAIC.</p><p class="note">Relato público, sem dados confidenciais, em conformidade com a LGPD. Resultados de iniciativas colaborativas.</p><a class="btn light" href="projetos.html">← Voltar aos projetos</a><a class="btn" href="case-servicenow.html">Relato original ↗</a></div></section>
+</main><footer><div class="wrap">© <span data-year>2026</span> Ana Claudia · Santos/SP · Conteúdo público e anonimizado</div></footer><script src="js/main.js"></script></body></html>
